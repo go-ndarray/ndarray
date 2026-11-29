@@ -43,7 +43,9 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          # bench/go.mod, not go.mod: the bench module's `go` line is the
+          # newer one, and benchstat runs as its tool.
+          go-version-file: bench/go.mod
       - name: Build both sides
         env:
           BASE: ${{ inputs.base }}
