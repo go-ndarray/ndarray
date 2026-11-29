@@ -250,7 +250,9 @@ func TestStateRoundTrips(t *testing.T) {
 	d2.SetState(d.State())
 	check("PCG64DXSM", d, d2)
 	m, m2 := NewMT19937(3), NewMT19937()
-	m2.SetState(m.State())
+	if err := m2.SetState(m.State()); err != nil {
+		t.Fatal(err)
+	}
 	check("MT19937", m, m2)
 	ph, ph2 := NewPhilox(3), NewPhilox()
 	ph.Uint64()

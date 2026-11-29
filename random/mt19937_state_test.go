@@ -29,9 +29,19 @@ func TestMT19937SetStateRefusesPosOutOfRange(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		before := st
 		st.Pos = pos
+		st.HasGauss, st.Gauss = !st.HasGauss, 0.25 // must not land either
 		if err := r.SetState(st); err == nil {
 			t.Errorf("RandomState: Pos %d accepted", pos)
+			continue
+		}
+		after, err := r.GetState()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if after != before {
+			t.Errorf("RandomState: Pos %d refused but the state changed", pos)
 		}
 	}
 }
