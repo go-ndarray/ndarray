@@ -73,7 +73,11 @@ jobs:
           # Count the uncovered blocks: `go tool cover -func` rounds to one
           # decimal, and a gate on its total passed at 99.98% with two
           # statements never run.
-          go run github.com/go-fleettools/fleettools/cmd/covblocks@v0.27.0 cover.out
+          # covblocks is a `tool` of the bench module: `go run pkg@version`
+          # asks the proxy and sum.golang.org about the module's LATEST
+          # release (deprecation check), so every new fleettools tag broke
+          # this step until the checksum database caught up.
+          (cd bench && go tool covblocks ../cover.out)
 
   # The refbench inventory (docs/perf.md): the allocation count of every case
   # equals docs/perf.json, docs/perf-table.md is what perf.json generates, and
