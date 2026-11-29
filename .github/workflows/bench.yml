@@ -43,7 +43,9 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          # bench/go.mod, not go.mod: the bench module's `go` line is the
+          # newer one, and benchstat runs as its tool.
+          go-version-file: bench/go.mod
       - name: Build both sides
         env:
           BASE: ${{ inputs.base }}
@@ -64,8 +66,11 @@ jobs:
           done
       - name: Compare
         run: |
+          # benchstat is a `tool` of the bench module, pinned by its go.sum
+          # (wfaudit go-run-version: a versioned go run asks sum.golang.org
+          # about the module's newest release).
+          (cd bench && go tool benchstat "$RUNNER_TEMP/base.txt" "$RUNNER_TEMP/head.txt") > "$RUNNER_TEMP/benchstat.txt"
           cd "$RUNNER_TEMP"
-          go run golang.org/x/perf/cmd/benchstat@latest base.txt head.txt > benchstat.txt
           {
             echo "### ${{ matrix.runner }}: ${{ inputs.base }} vs ${{ github.ref_name }}"
             echo '```'
