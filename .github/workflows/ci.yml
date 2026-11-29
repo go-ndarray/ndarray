@@ -73,7 +73,7 @@ jobs:
           # Count the uncovered blocks: `go tool cover -func` rounds to one
           # decimal, and a gate on its total passed at 99.98% with two
           # statements never run.
-          # covblocks is a `tool` of the bench module: `go run pkg@version`
+          # covblocks is a `tool` of the bench module: a versioned `go run`
           # asks the proxy and sum.golang.org about the module's LATEST
           # release (deprecation check), so every new fleettools tag broke
           # this step until the checksum database caught up.

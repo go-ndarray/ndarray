@@ -8,6 +8,7 @@ require (
 )
 
 require (
+	github.com/aclements/go-moremath v0.0.0-20210112150236-f10218a38794 // indirect
 	github.com/go-blas/blas v0.2.1 // indirect
 	github.com/go-fft/fft v0.29.0 // indirect
 	github.com/go-fleettools/fleettools v0.81.0 // indirect
@@ -16,10 +17,14 @@ require (
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/perf v0.0.0-20261117185222-4febdb082b2c // indirect
+	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 )
 
 replace github.com/go-ndarray/ndarray => ../
 
-tool github.com/go-fleettools/fleettools/cmd/covblocks
+tool (
+	github.com/go-fleettools/fleettools/cmd/covblocks
+	golang.org/x/perf/cmd/benchstat
+)
