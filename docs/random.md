@@ -36,6 +36,13 @@ u, _ := random.Rand(3)                // np.random.rand(3)
 | `rand`, `randn`, `randint`, `random_sample`, `normal`, `uniform`, `choice`, `shuffle`, `permutation`, `binomial`, `poisson`, `standard_normal`, `standard_exponential`, `exponential`, `standard_gamma`, `gamma`, `chisquare`, `lognormal`, `multinomial`, `bytes` | `RandomState` methods of the same names |
 | `np.random.seed`, `rand`, `randn`, `randint`, `random_sample`, `normal`, `uniform`, `choice`, `shuffle`, `permutation`, `binomial`, `poisson` | package functions over a shared `RandomState` behind a mutex |
 
+`MT19937.SetState` and `RandomState.SetState` return an error for a state
+position outside [0, 624], the range NumPy's `MT19937.state` setter accepts
+(it raises `ValueError`). A refused state changes nothing, `Gauss` and
+`HasGauss` included; NumPy's legacy `set_state` has already stored those when
+the position is refused. Since v0.47.0; before that, an out-of-range position
+was stored and the next draw indexed the key out of range.
+
 ### Allocation-free scalar draws
 
 Every sampler above returns a `*ndarray.Array`. A solver that needs a few draws
