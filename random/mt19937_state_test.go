@@ -1,6 +1,9 @@
 package random
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 // TestMT19937SetStateRefusesPosOutOfRange: a Pos outside [0, 624] used to be
 // stored as given, and the next Uint32 indexed the 624-word key at -1 or 625
@@ -8,7 +11,7 @@ import "testing"
 // generator keeps its previous state, and the legacy RandomState passes the
 // error on.
 func TestMT19937SetStateRefusesPosOutOfRange(t *testing.T) {
-	for _, pos := range []int{-1, -624, mtN + 1, 1 << 40} {
+	for _, pos := range []int{-1, -624, mtN + 1, math.MaxInt, math.MinInt} {
 		m := NewMT19937(1)
 		want := m.State()
 		if err := m.SetState(MT19937State{Key: want.Key, Pos: pos}); err == nil {
@@ -68,7 +71,7 @@ func TestMT19937SetStateAcceptsBothEnds(t *testing.T) {
 // refuses or leaves a generator that draws, jumps and draws again without
 // panicking.
 func FuzzMT19937SetState(f *testing.F) {
-	for _, p := range []int{-1, 0, 1, mtN - 1, mtN, mtN + 1, -1 << 40, 1 << 40} {
+	for _, p := range []int{-1, 0, 1, mtN - 1, mtN, mtN + 1, math.MinInt, math.MaxInt} {
 		f.Add(p, uint32(5489))
 	}
 	f.Fuzz(func(t *testing.T, pos int, word uint32) {
