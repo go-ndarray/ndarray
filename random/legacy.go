@@ -106,7 +106,9 @@ func (r *RandomState) SetState(s LegacyState) error {
 	if err != nil {
 		return err
 	}
-	m.SetState(s.MT19937State)
+	if err := m.SetState(s.MT19937State); err != nil {
+		return err
+	}
 	r.hasGauss, r.gauss = s.HasGauss, s.Gauss
 	return nil
 }

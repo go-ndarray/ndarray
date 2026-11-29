@@ -1,6 +1,9 @@
 package random
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 const (
 	mtN         = 624
@@ -155,10 +158,17 @@ func (m *MT19937) Raw() uint64 { return uint64(m.Uint32()) }
 // State returns the generator's state.
 func (m *MT19937) State() MT19937State { return MT19937State{m.key, m.pos} }
 
-// SetState replaces the generator's state.
-func (m *MT19937) SetState(s MT19937State) {
+// SetState replaces the generator's state. Pos must be in [0, 624]: 624 means
+// the key is used up and the next draw regenerates it. Any other Pos would make
+// Uint32, Jumped and the jump code index outside the key, so it is refused and
+// the generator is left unchanged.
+func (m *MT19937) SetState(s MT19937State) error {
+	if s.Pos < 0 || s.Pos > mtN {
+		return fmt.Errorf("random: MT19937 state position %d outside [0, %d]", s.Pos, mtN)
+	}
 	m.key = s.Key
 	m.pos = s.Pos
+	return nil
 }
 
 // SeedSeq returns the SeedSequence the generator was made from, nil after
