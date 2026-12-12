@@ -1,8 +1,8 @@
-github.com/go-blas/blas v0.2.1 h1:5uZfmvXVZn9CjE+I3DalALqWHdKz+rbBs8VffH3dAZo=
-github.com/go-blas/blas v0.2.1/go.mod h1:WjhlqzQ+RA8tS473f18QtcJl5Q0GonPs3RJIxT5G7Bk=
-github.com/go-fft/fft v0.29.0 h1:WtJb5K3dmbLWREvvZ50od0fxtjIBiXrg7mVybz/nPoA=
-github.com/go-fft/fft v0.29.0/go.mod h1:GN5V4TWCjV05ECqH1ONfjFM6Z1m2shqCdssxKGqQ41s=
-github.com/go-simd/floats v0.42.0 h1:DYzJXKO2nFJuixbUvcJVEmNluBQJi2mDLg4zEJkJSxU=
-github.com/go-simd/floats v0.42.0/go.mod h1:Aq5a6oY5pUqm9Hpi+iV2nrNmaaUb0rwHvUHIerXWSvA=
+github.com/go-blas/blas v0.10.0 h1:28EO9mhkNHvhexaYIhb5PDxK3MDV+/F5rC0zc5cX1qo=
+github.com/go-blas/blas v0.10.0/go.mod h1:AQNrrsPRk8YfzcFIBxg9AWzROW3yk6QilDzy9l3fJDo=
+github.com/go-fft/fft v0.55.3 h1:AhN6Ht4IGNGPlpPpj9IGfkuNXE4XgxIIshRgg3csMhk=
+github.com/go-fft/fft v0.55.3/go.mod h1:XzZFr/AUmUeN3t9n3Z5ROg94oXNUTv4HvQC6sq7DBUE=
+github.com/go-simd/floats v0.44.3 h1:WeGBCGlD2bbl+c5y/qlK1VXp1QNPVA5FtnUoUtJEouI=
+github.com/go-simd/floats v0.44.3/go.mod h1:Aq5a6oY5pUqm9Hpi+iV2nrNmaaUb0rwHvUHIerXWSvA=
 golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
 golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
